@@ -1,0 +1,49 @@
+# Supply Chain Network Optimization - Input File
+# Using external CSV map file
+
+# ===== MAP CONFIGURATION =====
+# Load terrain map from CSV file (20x30)
+MAP_FILE: map.csv
+
+# ===== SUPPLY AND DEMAND =====
+# Supply at each port (left boundary, top to bottom) - 21 rows (0 to 20)
+# Adjust these values based on your requirements
+HARBOURS: 100 80 0 120 90 0 0 150 70 0 110 60 0 100 80 0 90 120 0 10 50
+
+# Demand at each store (right boundary, top to bottom) - 21 rows (0 to 20)
+# Adjust these values based on your requirements
+STORES: 150 100 50 0 120 80 0 100 70 0 90 110 0 80 100 0 120 90 60 10 40
+
+# ===== TERRAIN COSTS =====
+# Path costs (cost added to path for each adjacent terrain)
+PATH_COSTS:
+City: 20
+Mountain: 60
+Grassland: 40
+Forest: 50
+Desert: 90
+Swamp: 110
+
+# Setup costs (cost to establish inventory adjacent to terrain)
+SETUP_COSTS:
+City: 1200
+Mountain: 600
+Grassland: 1000
+Forest: 700
+Desert: 500
+Swamp: 300
+
+# Capacities (capacity contribution of each terrain)
+CAPACITIES:
+City: 15
+Mountain: 20
+Grassland: 15
+Forest: 10
+Desert: 30
+Swamp: 25
+
+# ===== PROBLEM PARAMETERS =====
+MIN_FACILITIES: 3
+MAX_FACILITIES: 10
+MIN_DISTANCE_EDGES: 3
+SHORTAGE_PENALTY: 20000

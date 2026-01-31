@@ -1,0 +1,72 @@
+======================================================================
+MINIZINC SOLUTION REPORT
+======================================================================
+
+Problem File: problem_large_map.txt
+Status: Optimal
+Run: Reproduced from the published model and inputs.
+
+----------------------------------------------------------------------
+SOLUTION OUTPUT
+----------------------------------------------------------------------
+
+% Generated FlatZinc statistics:
+%%%mzn-stat: paths=0
+%%%mzn-stat: flatIntVars=9491
+%%%mzn-stat: flatFloatVars=20404
+%%%mzn-stat: flatIntConstraints=12596
+%%%mzn-stat: flatFloatConstraints=20404
+%%%mzn-stat: method="minimize"
+%%%mzn-stat: flatTime=13.0623
+%%%mzn-stat-end
+%%%mzn-stat: objective=15731500
+%%%mzn-stat: nodes=0
+%%%mzn-stat: solveTime=21.0680
+%%%mzn-stat-end
+===== SOLUTION =====
+Total Cost: 15731500.0
+  Setup Cost: 18200
+  Transport Cost: 2913300
+  Shortage Cost: 12800000.0
+
+Number of Facilities: 8
+
+Facility Locations:
+[28, 38, 141, 145, 223, 263, 392, 429]
+Coordinates:
+[(2, 5), (2, 15), (6, 19), (6, 23), (9, 26), (11, 16), (16, 20), (18, 7)]
+Capacities:
+[85, 100, 90, 80, 95, 100, 100, 95]
+Setup Costs:
+[2100, 2500, 2300, 2700, 2600, 1700, 2200, 2100]
+
+===== FLOW SUMMARY =====
+Port to Location Flows (non-zero):
+[(2, 28, 80), (4, 28, 5), (4, 38, 100), (4, 141, 15), (5, 145, 10), (5, 223, 80), (9, 145, 70), (11, 141, 75), (11, 223, 15), (11, 263, 20), (12, 263, 60), (14, 263, 10), (14, 392, 90), (17, 429, 90), (20, 392, 5), (20, 429, 5)]
+
+Location to Store Flows (non-zero):
+[(28, 2, 85), (38, 2, 15), (38, 3, 50), (38, 5, 35), (141, 5, 85), (141, 12, 5), (145, 11, 65), (145, 12, 15), (223, 9, 70), (223, 11, 25), (263, 12, 90), (392, 15, 95), (429, 14, 80), (429, 15, 5), (429, 17, 10)]
+
+Store Shortages:
+[150, 0, 0, 0, 0, 80, 0, 100, 0, 0, 0, 0, 0, 0, 0, 0, 110, 90, 60, 10, 40]
+======================================================================
+----------
+==========
+%%%mzn-stat: objective=15731500
+%%%mzn-stat: objectiveBound=15731500
+%%%mzn-stat: nodes=726
+%%%mzn-stat: openNodes=-1
+%%%mzn-stat: solveTime=21.0680
+%%%mzn-stat-end
+%%%mzn-stat: nSolutions=1
+%%%mzn-stat-end
+
+----------------------------------------------------------------------
+SOLVER STATISTICS
+----------------------------------------------------------------------
+
+objective: 15731500
+objectiveBound: 15731500
+nodes: 726
+solveTime: 21.0680
+nSolutions: 1

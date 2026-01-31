@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.fzn
+*.ozn
+/minizinc_solution/data/
+/minizinc_solution_part3/data/
+outputs/
+/iteration_maps/
+/solution_log_*.txt

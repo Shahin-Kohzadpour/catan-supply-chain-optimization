@@ -1,0 +1,247 @@
+======================================================================
+SUPPLY CHAIN NETWORK OPTIMIZATION
+======================================================================
+
+Problem Configuration:
+  Map size: 20 × 30
+  Ports: 21 (total supply: 1230)
+  Stores: 21 (total demand: 1370)
+  Facility constraints: min=3, max=10
+  Minimum distance: 3 edges (from ports, stores, and other facilities)
+  Shortage penalty: 20000.0
+
+=== GREEDY CONSTRUCTION PHASE (GRAVITY SCORE) ===
+Found 474 valid intersection locations
+Active stores (demand>0): 16
+Active ports  (supply>0): 14
+  Selected inventory at (8, 5): setup_cost=1800, capacity=115, A_S=0.2374, A_P=0.7228, score_gravity=0.0109649
+  Selected inventory at (9, 3): setup_cost=2400, capacity=90, A_S=0.2355, A_P=1.1174, score_gravity=0.0098685
+  Selected inventory at (4, 4): setup_cost=1900, capacity=105, A_S=0.2374, A_P=0.7516, score_gravity=0.00986067
+  Current cost with 3 facilities: 22655700.00
+  Selected inventory at (12, 3): setup_cost=2400, capacity=90, A_S=0.2357, A_P=1.0606, score_gravity=0.00937383
+  Current cost with 4 facilities: 21252600.00
+  Selected inventory at (10, 27): setup_cost=2600, capacity=95, A_S=1.3266, A_P=0.1921, score_gravity=0.00930907
+  Current cost with 5 facilities: 19841400.00
+  Selected inventory at (15, 7): setup_cost=1600, capacity=110, A_S=0.2599, A_P=0.5032, score_gravity=0.00899366
+  Current cost with 6 facilities: 18174650.00
+  Selected inventory at (11, 6): setup_cost=1900, capacity=105, A_S=0.2632, A_P=0.5990, score_gravity=0.00871417
+  Current cost with 7 facilities: 16570900.00
+  Selected inventory at (15, 4): setup_cost=2100, capacity=95, A_S=0.2333, A_P=0.7829, score_gravity=0.00826281
+  Current cost with 8 facilities: 16183300.00
+  Selected inventory at (13, 24): setup_cost=1800, capacity=90, A_S=0.7879, A_P=0.2023, score_gravity=0.00796838
+  Current cost with 9 facilities: 16179500.00
+  Selected inventory at (14, 26): setup_cost=2400, capacity=80, A_S=1.1793, A_P=0.1930, score_gravity=0.00758602
+  Current cost with 10 facilities: 16181900.00
+
+Greedy construction selected 10 facilities
+
+=== LOCAL SEARCH OPTIMIZATION ===
+Initial cost: 16181900.00
+  Setup: 20900.00, Transport: 3361000.00, Shortage: 12800000.00
+  Iteration 0: Removed (10, 27), cost=16179300.00
+  Iteration 1: Removed (14, 26), cost=16176900.00
+  Iteration 2: Added (2, 5), cost=16046250.00
+  Iteration 3: Removed (13, 24), cost=16044450.00
+  Iteration 4: Added (18, 7), cost=15994550.00
+  Iteration 5: Removed (15, 7), cost=15993350.00
+  Iteration 6: Added (6, 3), cost=15955050.00
+  Iteration 7: Added (17, 3), cost=15936700.00
+  Iteration 8: Removed (11, 6), cost=15934800.00
+  Iteration 9: Added (13, 6), cost=15908900.00
+  Iteration 10: Swapped (9, 3) -> (6, 7), cost=15893650.00
+  Iteration 11: Swapped (8, 5) -> (9, 4), cost=15870100.00
+  Iteration 12: Swapped (17, 3) -> (18, 3), cost=15869600.00
+  Iteration 13: Swapped (15, 4) -> (14, 4), cost=15860750.00
+  Iteration 14: Swapped (18, 3) -> (16, 3), cost=15854550.00
+  Iteration 15: Swapped (18, 7) -> (19, 3), cost=15843950.00
+  No improvement found at iteration 16, stopping.
+
+Local search completed with 16 improvements
+
+======================================================================
+FINAL SOLUTION
+======================================================================
+
+Number of facilities: 10
+
+Facility Details:
+  Location (2, 5):
+    Setup cost: 2100
+    Capacity: 85
+    Adjacent terrains: ['FOREST', 'SWAMP', 'DESERT', 'MOUNTAIN']
+  Location (4, 4):
+    Setup cost: 1900
+    Capacity: 105
+    Adjacent terrains: ['SWAMP', 'MOUNTAIN', 'DESERT', 'DESERT']
+  Location (6, 3):
+    Setup cost: 3200
+    Capacity: 55
+    Adjacent terrains: ['MOUNTAIN', 'FOREST', 'FOREST', 'CITY']
+  Location (6, 7):
+    Setup cost: 3200
+    Capacity: 65
+    Adjacent terrains: ['FOREST', 'SWAMP', 'GRASSLAND', 'CITY']
+  Location (9, 4):
+    Setup cost: 1900
+    Capacity: 80
+    Adjacent terrains: ['SWAMP', 'SWAMP', 'MOUNTAIN', 'FOREST']
+  Location (12, 3):
+    Setup cost: 2400
+    Capacity: 90
+    Adjacent terrains: ['SWAMP', 'GRASSLAND', 'MOUNTAIN', 'DESERT']
+  Location (13, 6):
+    Setup cost: 2800
+    Capacity: 75
+    Adjacent terrains: ['FOREST', 'DESERT', 'GRASSLAND', 'MOUNTAIN']
+  Location (14, 4):
+    Setup cost: 2800
+    Capacity: 75
+    Adjacent terrains: ['FOREST', 'MOUNTAIN', 'GRASSLAND', 'DESERT']
+  Location (16, 3):
+    Setup cost: 2800
+    Capacity: 80
+    Adjacent terrains: ['SWAMP', 'SWAMP', 'CITY', 'GRASSLAND']
+  Location (19, 3):
+    Setup cost: 2500
+    Capacity: 80
+    Adjacent terrains: ['GRASSLAND', 'MOUNTAIN', 'SWAMP', 'MOUNTAIN']
+
+Cost Breakdown:
+  Setup cost:         25600.00
+  Transport cost:   3018350.00
+  Shortage cost:   12800000.00
+  ------------------------------
+  TOTAL COST:      15843950.00
+
+Performance Metrics:
+  Demand satisfied: 730/1370 (53.3%)
+  Computation time: 20.003 seconds
+
+======================================================================
+DETAILED FLOW ANALYSIS
+======================================================================
+
+--- FLOWS FROM PORTS TO INVENTORIES ---
+
+Port 1 at (1, 0) (Supply: 80):
+  -> Inventory (2, 5): 80 units
+  Total shipped: 80 units
+
+Port 3 at (3, 0) (Supply: 120):
+  -> Inventory (2, 5): 5 units
+  -> Inventory (4, 4): 105 units
+  -> Inventory (6, 3): 10 units
+  Total shipped: 120 units
+
+Port 4 at (4, 0) (Supply: 90):
+  -> Inventory (6, 3): 45 units
+  -> Inventory (6, 7): 45 units
+  Total shipped: 90 units
+
+Port 8 at (8, 0) (Supply: 70):
+  -> Inventory (9, 4): 70 units
+  Total shipped: 70 units
+
+Port 10 at (10, 0) (Supply: 110):
+  -> Inventory (9, 4): 10 units
+  -> Inventory (12, 3): 90 units
+  -> Inventory (14, 4): 10 units
+  Total shipped: 110 units
+
+Port 11 at (11, 0) (Supply: 60):
+  -> Inventory (14, 4): 60 units
+  Total shipped: 60 units
+
+Port 13 at (13, 0) (Supply: 100):
+  -> Inventory (13, 6): 75 units
+  -> Inventory (14, 4): 5 units
+  -> Inventory (16, 3): 20 units
+  Total shipped: 100 units
+
+Port 16 at (16, 0) (Supply: 90):
+  -> Inventory (16, 3): 60 units
+  -> Inventory (19, 3): 30 units
+  Total shipped: 90 units
+
+Port 19 at (19, 0) (Supply: 10):
+  -> Inventory (19, 3): 10 units
+  Total shipped: 10 units
+
+--- FLOWS FROM INVENTORIES TO STORES ---
+
+Inventory (2, 5) (Capacity: 85):
+  Received from ports: 85 units
+  -> Store 1 at (1, 30) (Demand: 100): 55 units
+  -> Store 2 at (2, 30) (Demand: 50): 30 units
+  Total shipped to stores: 85 units
+
+Inventory (4, 4) (Capacity: 105):
+  Received from ports: 105 units
+  -> Store 4 at (4, 30) (Demand: 120): 85 units
+  -> Store 10 at (10, 30) (Demand: 90): 20 units
+  Total shipped to stores: 105 units
+
+Inventory (6, 3) (Capacity: 55):
+  Received from ports: 55 units
+  -> Store 2 at (2, 30) (Demand: 50): 20 units
+  -> Store 4 at (4, 30) (Demand: 120): 35 units
+  Total shipped to stores: 55 units
+
+Inventory (6, 7) (Capacity: 65):
+  Received from ports: 45 units
+  -> Store 1 at (1, 30) (Demand: 100): 45 units
+  Total shipped to stores: 45 units
+
+Inventory (9, 4) (Capacity: 80):
+  Received from ports: 80 units
+  -> Store 10 at (10, 30) (Demand: 90): 65 units
+  -> Store 11 at (11, 30) (Demand: 110): 15 units
+  Total shipped to stores: 80 units
+
+Inventory (12, 3) (Capacity: 90):
+  Received from ports: 90 units
+  -> Store 11 at (11, 30) (Demand: 110): 20 units
+  -> Store 14 at (14, 30) (Demand: 100): 60 units
+  -> Store 16 at (16, 30) (Demand: 120): 10 units
+  Total shipped to stores: 90 units
+
+Inventory (13, 6) (Capacity: 75):
+  Received from ports: 75 units
+  -> Store 8 at (8, 30) (Demand: 70): 70 units
+  -> Store 10 at (10, 30) (Demand: 90): 5 units
+  Total shipped to stores: 75 units
+
+Inventory (14, 4) (Capacity: 75):
+  Received from ports: 75 units
+  -> Store 11 at (11, 30) (Demand: 110): 75 units
+  Total shipped to stores: 75 units
+
+Inventory (16, 3) (Capacity: 80):
+  Received from ports: 80 units
+  -> Store 13 at (13, 30) (Demand: 80): 80 units
+  Total shipped to stores: 80 units
+
+Inventory (19, 3) (Capacity: 80):
+  Received from ports: 40 units
+  -> Store 14 at (14, 30) (Demand: 100): 40 units
+  Total shipped to stores: 40 units
+
+--- STORE DEMAND SATISFACTION ---
+[X] Store 0 at (0, 30): 0/150 units (0.0% satisfied, shortage: 150)
+[OK] Store 1 at (1, 30): 100/100 units (100.0% satisfied, shortage: 0)
+[OK] Store 2 at (2, 30): 50/50 units (100.0% satisfied, shortage: 0)
+[OK] Store 4 at (4, 30): 120/120 units (100.0% satisfied, shortage: 0)
+[X] Store 5 at (5, 30): 0/80 units (0.0% satisfied, shortage: 80)
+[X] Store 7 at (7, 30): 0/100 units (0.0% satisfied, shortage: 100)
+[OK] Store 8 at (8, 30): 70/70 units (100.0% satisfied, shortage: 0)
+[OK] Store 10 at (10, 30): 90/90 units (100.0% satisfied, shortage: 0)
+[OK] Store 11 at (11, 30): 110/110 units (100.0% satisfied, shortage: 0)
+[OK] Store 13 at (13, 30): 80/80 units (100.0% satisfied, shortage: 0)
+[OK] Store 14 at (14, 30): 100/100 units (100.0% satisfied, shortage: 0)
+[X] Store 16 at (16, 30): 10/120 units (8.3% satisfied, shortage: 110)
+[X] Store 17 at (17, 30): 0/90 units (0.0% satisfied, shortage: 90)
+[X] Store 18 at (18, 30): 0/60 units (0.0% satisfied, shortage: 60)
+[X] Store 19 at (19, 30): 0/10 units (0.0% satisfied, shortage: 10)
+[X] Store 20 at (20, 30): 0/40 units (0.0% satisfied, shortage: 40)
+
+======================================================================

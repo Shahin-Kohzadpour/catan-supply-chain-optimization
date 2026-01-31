@@ -1,0 +1,9 @@
+MiniZinc 2.9.4 | OR-Tools CP-SAT
+Instance: problem_large_map.txt
+Model: minizinc_solution_part3/supply_chain_part3.mzn
+
+=====UNSATISFIABLE=====
+
+Reachability check: positive-supply ports in rows 0, 7, 14, 17, and 20
+cannot reach any candidate facility. This model requires all positive
+port supply to be assigned and carried to an open facility.

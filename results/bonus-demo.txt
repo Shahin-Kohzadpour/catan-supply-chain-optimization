@@ -1,0 +1,37 @@
+======================================================================
+PART 3: SUPPLY CHAIN OPTIMIZATION - ASSIGNMENT MODEL
+======================================================================
+
+Problem: examples/bonus_demo.txt
+Status: Optimal
+Run: Reproduced from the published model and inputs.
+
+SOLUTION SUMMARY
+----------------------------------------------------------------------
+Total Cost: 23400.00
+  - Setup Cost: 4200
+  - Transport Cost: 19200
+  - Shortage Penalty: 0.00
+
+Number of Facilities: 1
+Facility Locations: [6]
+Setup Costs: [4200]
+
+ASSIGNMENTS
+----------------------------------------------------------------------
+Port Assignments (port -> facility):
+  Port 1 -> Facility 6
+  Port 2 -> Facility 6
+  Port 3 -> Facility 6
+  Port 4 -> Facility 6
+  Port 5 -> Facility 6
+
+Store Assignments (store <- facility):
+  Store 1 <- Facility 6
+  Store 2 <- Facility 6
+  Store 3 <- Facility 6
+  Store 4 <- Facility 6
+  Store 5 <- Facility 6
+
+Store Shortages: [0, 0, 0, 0, 0]
+Total Shortage: 0 units

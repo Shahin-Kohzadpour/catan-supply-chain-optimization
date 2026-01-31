@@ -1,0 +1,60 @@
+# Supply Chain Network Optimization - Input File
+# Lines starting with # are comments
+
+# ===== MAP CONFIGURATION =====
+# Grid dimensions: ROWS COLS
+GRID_SIZE: 9 9
+
+# Terrain map (one row per line, space-separated)
+# Terrain codes: 1=City, 2=Mountain, 3=Grassland, 4=Forest, 5=Desert, 6=Swamp
+TERRAIN_MAP:
+4 3 4 3 2 6 6 4 3
+3 3 4 5 2 6 3 4 3
+4 2 3 4 3 3 4 3 6
+3 3 4 5 5 6 4 2 6
+2 4 5 6 2 3 3 6 6
+5 4 2 5 5 6 5 2 5
+2 5 5 6 5 6 5 6 4
+5 3 5 5 6 4 3 5 3
+1 1 1 1 1 1 1 1 1
+
+# ===== SUPPLY AND DEMAND =====
+# Supply at each port (left boundary, top to bottom)
+HARBOURS: 0 70 40 0 120 80 0 0 200 0
+
+# Demand at each store (right boundary, top to bottom)
+STORES: 0 230 70 10 0 0 100 0 100 0
+
+# ===== TERRAIN COSTS =====
+# Path costs (cost added to path for each adjacent terrain)
+PATH_COSTS:
+City: 20
+Mountain: 60
+Grassland: 40
+Forest: 50
+Desert: 90
+Swamp: 110
+
+# Setup costs (cost to establish inventory adjacent to terrain)
+SETUP_COSTS:
+City: 1200
+Mountain: 600
+Grassland: 1000
+Forest: 700
+Desert: 500
+Swamp: 300
+
+# Capacities (capacity contribution of each terrain)
+CAPACITIES:
+City: 15
+Mountain: 20
+Grassland: 15
+Forest: 10
+Desert: 30
+Swamp: 25
+
+# ===== PROBLEM PARAMETERS =====
+MIN_FACILITIES: 2
+MAX_FACILITIES: 6
+MIN_DISTANCE_EDGES: 3
+SHORTAGE_PENALTY: 1000

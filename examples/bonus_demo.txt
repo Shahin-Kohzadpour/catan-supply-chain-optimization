@@ -1,0 +1,28 @@
+# Small demonstration instance for the single-assignment model.
+GRID_SIZE: 4 8
+
+TERRAIN_MAP:
+1 3 1 3 1 3 1 3
+3 1 3 1 3 1 3 1
+1 3 1 3 1 3 1 3
+3 1 3 1 3 1 3 1
+
+HARBOURS: 0 0 40 0 0
+STORES: 0 0 40 0 0
+
+PATH_COSTS:
+City: 20
+Grassland: 40
+
+SETUP_COSTS:
+City: 1200
+Grassland: 900
+
+CAPACITIES:
+City: 20
+Grassland: 20
+
+MIN_FACILITIES: 1
+MAX_FACILITIES: 2
+MIN_DISTANCE_EDGES: 3
+SHORTAGE_PENALTY: 1000
